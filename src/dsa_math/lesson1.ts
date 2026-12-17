@@ -31,3 +31,60 @@ function calculate(n: number): number {
 console.log(calculate(0)); //2
 console.log(calculate(2)); //8
 console.log(calculate(10)); //32
+
+console.log("=====");
+{
+  // exercise 2
+
+  // write a js function named calculate that evaluates
+  // f(n) = 4n + 3
+  // accept one number
+  // multi by 4
+  // add 3
+  // return result
+  function calculate(n: number): number {
+    return 4 * n + 3;
+  }
+
+  console.log(calculate(0));
+  console.log(calculate(5));
+  console.log(calculate(-2));
+}
+
+{
+  // exercise 3: count loop operations
+
+  // a js function named countOperations
+
+  function algo(n: number): number {
+    let operations = 0;
+
+    // one operation before the loop
+    operations++;
+
+    for (let i = 0; i < n; i++) {
+      // 3 operations per loop/iteration
+      operations++;
+      operations++;
+      operations++;
+    }
+
+    // one more operation outside of loop
+    operations++;
+
+    return operations;
+  }
+
+  // now, we write a linear equation, that describes the number of operations in above function
+  /**
+   * @param {number} n - number of iterations
+   */
+  function countOperations(n: number): number {
+    // 3 operations per 1 loop
+    // 2 operations outside of loop
+    return 3 * n + 2;
+  }
+
+  console.log(algo(5)); // 17
+  console.log(countOperations(5)); //17
+}
