@@ -88,3 +88,89 @@ console.log("=====");
   console.log(algo(5)); // 17
   console.log(countOperations(5)); //17
 }
+
+`
+// quadratic function
+// greatest power of our input variable n , is 2
+// f(n) = n^2
+// ===================
+
+//also:
+// with linear function,
+// double the input , also doubles the output
+// eg: f(n) = 2n => f(2) = 2 * 2 = 4
+//now: double the input => 2*2 = 4
+// plug in the doubled input
+// f(4) = 2*4 = 8
+// output also doubled, from 4 to 8
+//===================
+
+// for quadratic:
+// double the input and you 4 times the output
+// eg:
+// f(n) = n^2
+// f(2) = 2^2 = 4
+// double the input: 2*2=4
+// f(4) = 4^2 = 16
+
+// so, output was doubled: 4 to 16, which is 4*4=16
+
+# this is also true:
+// different way of writing a quadratic
+// and as you see, 2n (is linear) to power of 2 and you get quadratic
+// (2n)^2 = 4n^2 
+`;
+
+// exercise:: implement a quadratic function
+
+// implement a js func named square
+// calc this: f(n) = n^2
+// accept one number as an argument
+// multi that number by itself
+// return result
+
+function square(n: number): number {
+  return n * n;
+}
+
+console.log("=====");
+console.log(square(0));
+console.log(square(5));
+console.log(square(-4)); // 16
+
+// exercise: count nested loop iterations
+
+// so, we need to look at this function, bellow, and write another function that returns the number of operations in first function, using quadratic equation equivalent
+
+{
+  console.log("====");
+  /**
+   * this function basically, runs n*n or n^2 times
+   * so, eg: n=4 outputs: 16
+   */
+  function algo(n: number): number {
+    let count = 0;
+
+    // runs n times
+    for (let i = 0; i < n; i++) {
+      // n * n times
+      for (let j = 0; j < n; j++) {
+        count++;
+      }
+    }
+
+    return count;
+  }
+
+  console.log(algo(0)); //0
+  console.log(algo(4)); //16
+
+  // now, the function, that counts the operations, but using math statement
+  function calc(n: number): number {
+    // our nested for loops, run n*n operations
+    return n ** 2;
+  }
+
+  console.log(calc(0));
+  console.log(calc(4));
+}
