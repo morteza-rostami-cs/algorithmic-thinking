@@ -252,3 +252,109 @@ function recursionBinary(n: number): string[] {
 
 console.log(recursionBinary(2));
 console.log(recursionBinary(3));
+
+// ========== another example of exponential time
+
+function explore(n: number): void {
+  console.log("n", n);
+  if (n === 0) {
+    console.log("combination found");
+    return;
+  }
+
+  // this is like two loops,
+  // and each outer loop , iterates by 1
+  // inner loop, increase by *2 (double output)
+  explore(n - 1); //2,1,0
+  explore(n - 1); //2,1,0
+}
+
+/*
+# recursion flow, for explore():
+
+frame: n=2
+==========
+e => 2-1=1
+  frame: n=1
+  ==========
+    e => 1-1=0
+      frame: n=0
+      ==========
+        returns undefined
+    
+    e => 1-1=0
+      frame: n=0
+      ==========
+        returns undefined
+
+    exit frame
+    
+e => 2-1
+  frame: n=1
+  ==========
+    e => 1-1=0
+      frame: n=2
+      ==========
+        returns undefined
+
+    e => 1-1=0
+      frame: n=0
+      ==========
+        returns undefined
+
+    exit frame
+
+exit frame
+*/
+
+/*
+
+# we get this type of exponential tree
+
+root
+2^0=1 f
+
+n=2   2^1=2 f 
+e=>   n=1    2^2=4 f
+e=>   e =>    n=0
+      e =>    n=0
+
+      n=1
+      e=>     n=0
+      e=>     n=0
+*/
+
+const r = explore(2);
+console.log(r);
+
+// n, is the exponent, 1, 2, 3
+function expo(n: number): number {
+  // return 2 at zero
+  if (n === 0) {
+    // console.log("hit based case");
+    return 1; //return 1 at each base case
+  }
+
+  // so,
+  // exponent is *2 in each loop
+  // and multi. is repeated addition +2
+  /*
+  from the base case
+  1=>
+  1=>
+    1+1=2 => 2
+
+  1=>           in root: 2+2 = 4
+  1=>
+    1+1=2 => 2
+  */
+  const v1 = expo(n - 1);
+  const v2 = expo(n - 1);
+
+  return v1 + v2;
+}
+
+console.log(expo(2));
+console.log(expo(3));
+console.log(expo(4));
+console.log(expo(5)); //2*2*2*2*2 = 32
