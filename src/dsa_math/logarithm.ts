@@ -206,3 +206,93 @@ console.log("==**");
 
 // console.log(findSquareRoot(25));
 console.log(findSquareRoot(20));
+
+// ok, so, to find, log2(20) or going from 20 to 1 => we need 5 steps
+// each step is divide by 2
+// 20 => 10 => 5 => 2.5 => 1.25 =>  0.625
+// 5 step to go bellow zero => then (round up)
+// so, we land on 1
+
+//============
+//============
+//============
+//============
+//============
+
+// logarithm rules:
+
+// get the exponents for each product, then add results
+// Product rule:  logᵦ(xy) = logᵦ(x) + logᵦ(y)
+
+// get exponents for quotient, then subtract results
+// Quotient rule: logᵦ(x⁄y) = logᵦ(x) − logᵦ(y)
+
+// Power rule:    logᵦ(xᵏ) = k·logᵦ(x)
+
+// b > 0 and b != 1
+// also log input must be positive
+
+// so, log3(-27) is undefined
+// cause, base is +3, and logarithm base, must be always positive
+// and positive base, does not produce negative result
+// 3*3*3 = +27
+
+// product rule example
+// log2(8 * 4) = log2(32) = 5
+
+// also,
+// log2(8) + log2(4) = 3 + 2 = 5
+// so, we got the same thing!
+
+//basically, we have this exponent rule: base^2 * base^3 = base^2+3
+
+// now, in logarithm, we can just find exponent for each log, separately, and add them!! remember: log2(8) ,is just find the exponent ,that raised 2 to get us 8
+
+//============
+
+// Change-of-base formula:  logᵦ(x) = log(x) ⁄ log(b)
+
+// Here, log can be any consistent logarithm base, including the natural logarithm.
+
+// Example:  log₂(32) = ln(32) ⁄ ln(2)
+
+// implement, change-of-base formula
+
+//so, change of base formula => would work for any base
+function logBase(input: number, base: number): number {
+  // take base x log of input
+  // take base x log of base
+  // divide
+  // and we actually calc the log of a number
+  // Math.log() , here base is natural log
+  return Math.log(input) / Math.log(base);
+}
+
+console.log(logBase(32, 2)); //5
+console.log(logBase(81, 3)); //4
+console.log(logBase(100, 10)); //2
+
+// custom algo
+// log2(8) => start = 1 => 1*2=2, 2*2=4, 4*2=8
+// 8/2=4, 4/2=2, 2/2=1
+
+{
+  // divide towards 1, stop at 1
+  function intLog2(n: number): number {
+    const BASE = 2;
+    let exponent = 0;
+    // let result = 0
+
+    // keep going as long as greater that 1
+    while (n >= 2) {
+      n = n / BASE;
+
+      exponent++;
+    }
+
+    return exponent;
+  }
+
+  console.log("====");
+  console.log(intLog2(16));
+}
