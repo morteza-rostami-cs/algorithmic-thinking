@@ -296,3 +296,69 @@ console.log(logBase(100, 10)); //2
   console.log("====");
   console.log(intLog2(16));
 }
+
+// linear vs logarithmic growth
+
+// linear search
+
+// worst-case, let say if the target is at the end of the array,
+// for 100 input => 100 iterations
+
+// O(n)
+function linearSearch(arr: number[], target: number): number {
+  // we go over each element and check against the target
+  for (let i = 0; i < arr.length; i++) {
+    // we return the index
+    if (arr[i] === target) return i;
+  }
+  // item not found
+  return -1;
+}
+
+console.log(linearSearch([1, 2, 3, 4], 4)); //3
+
+//logarithmic growth
+
+// binary search
+// array, must be sorted!!!!
+// O(log n) => each loop, eliminates half of the input elements, so it cuts the array in half each time!
+function binarySearch(arr: number[], target: number): number {
+  // calc midpoint, from a to b
+  function midpoint(from: number, to: number): number {
+    return Math.floor((to - from) / 2) + from;
+  }
+
+  // not found
+  if (arr.length === 0) return -1;
+
+  let left = 0;
+  let right = arr.length - 1;
+  let center = midpoint(right, left);
+
+  // as long as left has not passed right
+  while (left <= right) {
+    const midVal = arr[center];
+
+    // check target, return index
+    if (midVal === target) return center;
+
+    if (midVal < target) {
+      // move left pointer to right, search bigger values
+      // move to right
+      // +1 , cause we has searched the current index
+      left = center + 1;
+    } else if (midVal > target) {
+      // move to left
+      right = center - 1;
+    }
+
+    // calc the new mid point
+    center = midpoint(right, left);
+  }
+
+  // not found anything
+  return -1;
+}
+
+console.log(binarySearch([1, 2, 3, 4, 5], 4));
+console.log(binarySearch([1, 2, 3, 4, 5], 1));
