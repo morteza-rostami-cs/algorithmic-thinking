@@ -4,4 +4,5 @@
 // import * as l from "./dsa_math/bigo";
 // import * as l from "./dsa_math/expo";
 // import * as l from "./dsa_math/square_root";
-import * as l from "./dsa_math/logarithm";
+// import * as l from "./dsa_math/logarithm";
+import * as l from "./dsa_math/series";
