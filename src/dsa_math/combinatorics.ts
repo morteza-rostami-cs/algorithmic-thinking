@@ -241,4 +241,192 @@ so, it is combination , divide by k!
 */
 
 //================
+
+// exercise: generate all combos of two arrays
+
+const colors = ["red", "blue"];
+const sizes = ["small", "large"];
+
+// O(n * m)
+// could be also quadratic, if n*n = n^2 => if outer and inner iterations are equal
+function generateCombinations(
+  first: string[], //first set
+  second: string[], // second set
+): [string, string][] {
+  const results = [];
+
+  // here is really permutation
+  // why? cause: place1=color and place2=size
+  // we pick from different sets
+  // so, there will be no (overlap)
+  // we just multiply, red.small, red.large, blue.small, blue.large
+  for (let a of first) {
+    for (let b of second) {
+      // tuple
+      const pair: [string, string] = [a, b];
+      results.push(pair);
+    }
+  }
+  return results;
+}
+
+console.log(generateCombinations(colors, sizes));
+
+// to just the number of permutations, we can multiply the length of sets
+// O(1)
+function countPermutations(first: string[], second: string[]): number {
+  // if their undefined or null
+  if (!first || !second) return 0;
+  return first.length * second.length;
+}
+
+console.log(countPermutations(colors, sizes)); // 2*2=4
+
+//================
+
+// factorial
+
+// n! = n * (n-1) * (n-1)... * 1
+
+// basically, start with 5
+// subtract one each time and multiply with the previous value
+
+// 5 * 4 * 3 * 2 * 1 = 120
+
+// factorial of zero, 0! = 1
+
+`
+n! = n * (n-1)!
+
+5! = 5 * 4!
+4! = 4 * 3!
+3! = 3 * 2!
+      3 * 2 * 1
+
+==============
+#permutation and factorial
+
+#eg:
+we have 5 chairs in a row
+
+and 5 people: {ali, sara, joe, jim, jane}
+
+place1    place2   place3   place4   place5
+5     *    4    *   3     *    2    *   1
+
+# same person can, not sit in place1 and place2 at the same time.
+
+# we want all the arrangement
+# here order matters, so, sara, ali vs ali, sara
+# we pick from same set, so there will be duplicates, like: {ali, sara} vs {sara, ali}
+
+# also, start from 5, we do a (n-1), so, with each place choice, one option is eliminated!
+
+# this is exactly factorial
+
+5*4*3*2*1 = 5! = 120
+
+===================
+
+# partial permutations
+
+# we have 5 people
+# we have 3 chairs
+# how many arrangements?
+
+# basically we have less place than people
+place1   place2   place3
+5     *    4   *   3
+
+5*4*3=60
+
+# so, it is not a full 5!
+# so, see we need to cut off 2*1
+
+#if, n => is total people
+# and, r => number of places
+
+P(n, r) = n! / (n-r)!
+
+# for example, 5 people and 3 chairs
+# n=5 and r=3
+
+P(n,r) = 5! / (5-3)!
+
+5*4*3*2*1
+---------  = 60
+2! or 2*1
+
+//P(n, r) = n! / (n − r)!
+
+// this formula works, whether: r=n or r < n 
+
+# so, sometimes, it is permutation, but we do not have enough places! so we divide by (n-r)! 
+
+
+# also, if we are not doing (n-1), meaning remove each item from our set with each place_choice => we are not dealing with factorial at all, just multiplication rule!!
+
+eg: 3 letter password, we can repeat letters
+
+{a, b, c}
+
+place1   place2   place3
+3     *    3    *   3 = 27
+
+for example:
+
+a, a, b
+a, a, c
+
+# formula is n^k
+
+# n = total elements in our set
+# k = number of places
+
+#so, 
+nᵏ = 3³
+vs
+
+$\frac{n!}{(n−k)!} = 3×2×1$
+
+`;
+
+//================
+
+// now, combinations, and factorial
+
+/*
+# eg: we have a set of 5 people: {al, ali, joe, sara, jake} 
+
+# choose a committee of 3
+
+place1  place2  place3
+people  people  people
+
+# places have the same type and we are picking from the same set
+# so, there will be duplicates after multiplying
+# something like: {al, joe} and {joe, al}
+
+# but in or problem, order does not matter, a committee of 3
+# so, {al, ali, sara} is same as  {sara, al, ali}
+
+# so, we need to (count), but remove the duplicates, to get the combinations
+
+place1  place2  place3
+5    *    4   *  3     = 60
+
+# so, here there are two things,
+# - one, we have 3 places, so we need to cut 2*1 or 2!
+# - second, it is combination, so we need to also divide to cut off the duplicates
+
+so, formula is
+
+$P(n, r) = \frac{n!}{r! \, (n - r)!}$
+
+r! => removes duplicates
+(n-r)! => cut off the places that we do not have, 2*1 etc..
+
+*/
+
+//================
 //================
