@@ -386,6 +386,10 @@ a, a, c
 #so, 
 nᵏ = 3³
 vs
+# just normal factorial
+$n! = n * (n−1)! = 3×2×1$
+
+# if we have less places than our total elements, then, this formula 
 
 $\frac{n!}{(n−k)!} = 3×2×1$
 
@@ -428,5 +432,98 @@ r! => removes duplicates
 
 */
 
+//================
+
+// factorial pattern
+
+`
+3! = 3 * 2!
+         *2*1
+
+2! = 2 * 1!
+        *1
+
+1! = 1 * 0!
+        *1
+
+# so, 0! = 1 => for this pattern to work!
+# as you see (starting from 1) each factorial is calculated by => multiplying by previous number factorial!!
+
+#=================
+# factorial formula
+
+n! = n * (n-1)!
+
+n = number of factorial we want, eg: 2!
+(n-1)! => factorial of number before it, eg: 1!
+
+eg:
+2! = 2 * (2-1)! = 2 * 1 = 2
+5! = 5 * (5-1)! = 5 * 4! = 5*4*3*2*1
+
+# this idea is useful in recursive functions!! 4! can come from previous frame and so on
+
+`;
+
+//================
+
+// factorial, using a loop
+
+/**
+ * o(n)
+ * @param {number} n - take it's factorial, eg: 5!
+ */
+function factorial(n: number): number {
+  // 0! = 1, and we start with that
+  // 1! = 1 * 0!
+  let result = 1;
+
+  // loop from 1 to n and multi. by previous result
+  // i starts at 1, cause: 1! = 1 * 0! = 1*1=1
+  // if you multi. by zero, the whole thing goes to zero
+  // include n, cause: 5! = 5 * 4!
+  for (let i = 1; i <= n; i++) {
+    // i= 1,2,3,4,5 (stop)
+    result = result * i;
+  }
+
+  return result;
+}
+
+console.log(factorial(5)); //120
+console.log(factorial(4)); //24
+
+//================
+
+/**
+ * factorial using recursion
+ * o(n) - each frame does n-1, 5,4,3,2,1,0 - so, have n calls,
+ * as you increase n, output also increases linearly
+ * @param {number} n - 5!
+ */
+function recursiveFactorial(n: number): number {
+  // n! = n * (n-1)!
+  // 5! = 5 * 4!
+  // we need to go down, 5,4,3,2,1 (return: 1)
+
+  // base case
+  if (n === 0) return 1; // 0!=1
+
+  // multi each frame n by (n-1)!
+  // eg: if frame: n=2 => 2 * 1! = 2*1=2
+  return n * recursiveFactorial(n - 1);
+}
+
+/*
+2<= frame:n=2 1<= frame:n=1 1<= frame:n=0
+*/
+
+console.log("====");
+console.log(recursiveFactorial(2));
+console.log(recursiveFactorial(5)); //120
+console.log(recursiveFactorial(4)); //2
+
+//================
+//================
 //================
 //================
