@@ -524,6 +524,226 @@ console.log(recursiveFactorial(5)); //120
 console.log(recursiveFactorial(4)); //2
 
 //================
+
+// on permutation
+
+/*
+
+we have 4 things: {a, b, c, d}
+
+# we can have 4 places, and go 4 at a time
+
+place1  place2  place3  place4
+4    *   3    *  2    *   1
+
+# and this is 4!
+
+# but if we have only 2 slots
+
+# then we have 4 items, taken 2 at a time
+
+place1  place2
+4    *   3    = 12
+this is a permutation of 4 objects, taken 2 at a time
+
+# notation
+${}_nP_r$
+
+n = total number of items in our sets or set
+r = number of places
+p = permutation
+
+so, read it:
+permutation of n elements, taken r at a time
+
+$$
+({}^{4}P_2=\frac{4!}{(4-2)!}=12)
+$$
+
+# also,
+# when we say order matters, it means this
+{a, b} !== {b, a}
+
+// basically, different order makes it a different set
+
+// when we say: order does not matter, it means:
+{a,b} == {b, a}
+
+// set has the same elements, order does not matter
+
+*/
+
+//================
+
+// js permutation example
+// this is a permutation (with repetition)
+
+// Step 5 — Generate all permutations using JavaScript 💻
+// Let's create an algorithm that generates every possible ordering of an array.
+
+// For example, given:
+// ["A", "B", "C"]
+
+// 3 places, all the same type (each holds one element)
+
+// order matters -- ABC != CBA
+
+// when it says "arrange all elements of the set in some order" => it wants 3 * 2 * 1 (taken one a time), meaning, you can not repeat the same element for two places
+
+// now, 3! is what we need
+// but 3! => is 3*2*1 => we still multiplying elements from the same set => just more restricted!! (so, it is some kinda of cartesian product- just some sets are smaller/shrank)
+
+// ==============
+// # if it says something like: "make any 3-letter word from a,b,c" => then, for each place we can repeat!
+// eg: 3 * 3 * 3
+
+// it works like a cartesian product
+// just for 3 places, we need a 3-fold cartesian product
+// {a,b,c}×{a,b,c}×{a,b,c}
+
+//so, one factor per slot
+
+`
+place1  place2  place3
+3     *    3   *   3  = 27
+`;
+
+/*
+# output
+[
+    ["A", "B", "C"],
+    ["A", "C", "B],
+    ["B", "A", "C"],
+    ["B", "C", "A"],
+    ["C", "A", "B"],
+    ["C", "B", "A"]
+]
+*/
+
+// fuck i skipped this!
+// function generate_permutations(arr: string[]): [string, string, string][] {
+//   //
+// }
+
 //================
 //================
-//================
+
+// simple example of backtracking
+
+// backtracking pseudo code
+`
+function backtrack(path, used):
+  if path has 2 letters:
+    print path
+    return
+
+  for letter in {a, b}:
+    if letter is in used:
+      continue # prune
+    
+    path.add(letter) # choose
+    used.add(letter)
+
+    backtrack(path, used) # recurse
+
+    # remove letter, coming back from recursive calls
+    used.remove(letter) # undo
+    path.remove(letter)
+  
+`;
+
+/*
+
+frame0: 
+  [], []
+  
+  loop1: a
+    [a], [a]
+
+    undefined<=frame1: 
+      [a], [a]
+      loop1: a
+        continue
+      loop2: b
+        [a, b], [a, b]
+
+        undefined<= frame2:
+          [a,b], [a,b]
+          if [a,b] has 2 length:
+            print path
+            return
+        
+        # remove letter b
+        [a], [a]
+  
+    # remove a
+    [], []
+  
+  loop2: b
+    [b], [b]
+
+    frame3:
+      [b], [b]
+
+      loop1: a
+        [b, a], [b, a]
+
+        und<=frame4:
+          [b,a], [b,a]
+          # print path
+          # we have two elements
+          return undefined
+        
+        # remove a
+        [b], [b]
+      loop2: b
+        # b is in used
+        continue
+    
+    # remove b
+    [], []
+*/
+
+//js function that used recursion and backtracking,
+// to find: 2! = 2*1 for set {a,b},
+// basically, all permutations
+
+function backtrack(
+  path: [string?, string?], // current pair (a,b)
+  used: [string?, string?], // letters used in last frame
+): void {
+  // base case
+  if (path.length === 2) {
+    console.log(path);
+    return;
+  }
+
+  // for each {a, b} we go over another a,b
+  // so a tree like this
+  // root => a => a
+  // root => a => b
+  for (let letter of ["a", "b"]) {
+    // prune, if we used a letter in path=[a,b] in previous frame, just skip: including it, or going deeper down it's leaves
+    if (used.includes(letter)) {
+      continue;
+    }
+
+    // if: not picked before => choose an option
+    path.push(letter);
+    // set it as used
+    used.push(letter);
+
+    //we go deeper on that branch/leaves
+    // loop: a
+    // [a], [a]
+    // we go: root => a => a
+    // root => a => b
+    backtrack(path, used); // recurse
+
+    // coming back from frames, undo our tuple
+    used.splice(used.indexOf(letter), 1);
+    path.splice(path.indexOf(letter), 1);
+  }
+}
+
+backtrack([], []);
