@@ -7,4 +7,5 @@
 // import * as l from "./dsa_math/logarithm";
 // import * as l from "./dsa_math/series";
 // import * as l from "./dsa_math/summations_algo";
-import * as l from "./dsa_math/combinatorics";
+// import * as l from "./dsa_math/combinatorics";
+import * as l from "./dsa_math/combinations";
