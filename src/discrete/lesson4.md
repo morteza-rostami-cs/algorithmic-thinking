@@ -206,6 +206,179 @@ At most one: No element of 𝐴 can be related to two different elements of 𝐵
 
 # formal definition of function:
 
+// a function F, from A to B, is a relation that satisfies these rules:
+
+   1. (existence): every element of A must be used as first element of a pair (x,_), that is part od this relation/function F (so, not element of A, left out)
+
+   math language:
+   for every $x \in A$, there is a $y \in B$, such that $(x,y) \in F$
+
+   2. (uniqueness), each element of A, can come at the first element (x,_) at most (once), and each element of A must map to one element of B
+
+   math language:
+   For $(x\in A)$ and $(y,z\in B)$, if $((x,y)\in F)$ and $((x,z)\in F)$, then $(y=z)$.
+
+   # in this one above, it is saying, something like this, is not possible:
+   x => y
+   x => z
+   so, if x is mapping to two elements from B, y and z
+   so, y and z , must equal
+
+   eg:
+   something like this is still a function
+   1 => 2
+   1 => 2
+
+# bottom line:
+   in our relation/function set: this can not be the case:
+   $1 \in A$ and $2 \ and \ 3 \in B$
+   {(1,2), (1,3)}
+
+   # this is just a relation, not a function
+
+#==================
+
+# function notation:
+
+if F is a function and $x \in A$ , the unique element of B, related to x is written as:
+   F(x)
+
+read: F of x
+
+eg:
+if $(2,5) \in F$, then: F(2) = 5
+
+so, F(x) = y
+
+#==================
+
+Let
+
+$$
+A=\{2,4,6\},
+\qquad
+B=\{1,3,5\}.
+$$
+
+For each relation, check whether every element of $(A)$ has exactly one output.
+
+// lets say that there is some rule, that gives this relation:
+### Part a: Relation $(R)$
+
+$$
+R=\{(2,5),(4,1),(4,3),(6,5)\}.
+$$
+// this not a function
+4 => 1
+4 => 3
+
+#==================
+
+// this example, 6 element A, is not included as an (x,_) => so it is not a function, all elements of A should be included
+
+### Part b: Relation S
+
+Define S by
+
+$$
+(x,y)\in S
+\quad\text{exactly when}\quad
+y=x+1,
+$$
+
+with $(x\in A)$ and $(y\in B)$.
+
+Test each element of $(A)$:
+
+- $(2+1=3)$, so $((2,3)\in S)$.
+- $(4+1=5)$, so $((4,5)\in S)$.
+- $(6+1=7)$, but $(7\notin B)$.
+
+Thus
+
+
+$S=\{(2,3),(4,5)\}$.
+
+
+There is no pair in S beginning with 6. Therefore, ** S is not a function from A to B **.
+
+#==================
+
+# we can also think of functions as a machine
+
+input x => function f => output f(x)
+
+===
+# from R to R (all real numbers) set
+
+// squaring function
+f(x) = x^2, f: R -> R
+
+===
+# basically, we have X={some set} and Y={some set}
+// all the elements x of X , should map to exactly one value from output set Y
+
+eg:
+
+// here we have a rule, and order pairs (x,y) both come from the set of integers
+
+g(n) = n + 1, g: $Z → Z$
+
+// function g => sends each integer input x, to the integer that comes after it
+$g:n↦n+1$.
+
+#==================
+
+// constant function
+
+rule: h(r) = 2, h: Q -> Z
+
+# so, we input a rational number, but always we get an int 2
+
+// every rational number, goes to a constant 2
+$h:r↦2$
+
+// this is a function cause:
+// different inputs can have the same output:
+1 => 2
+2 => 2
+
+#==================
+
+f(x) = x^2
+
+f => function name, for the input, output rule
+f(x) = y = output for a specific x
+x => is the input
+x^2 => this is the rule, for getting an output
+
+#==================
+
+// but the main idea of function, still remain the set idea
+
+- so, we have two sets, A and B,
+- and we do a (cartesian product)
+- we get all the possible pairs of outcomes,
+- if pair each element of a with each element of b (a,b)
+- then: for relation or function, we also have a rule that we should apply to our (ordered pairs),
+- the pairs who pass the rule, are included in a new set, (relation set)
+
+$f  = \{(x,y) \in A \times B\ |\ y = f(x)\} $
+
+- $(x,y) \in A \times B$: choose an element x from A and an element y from B
+- $y = f(x)$: keep the pair, when y is an output of f, for input x
+
+#==================
+
+// function equality
+
+f = g exactly when f(x) = g(x) for every $x \in A$
+
+# so, every element of A input it to f(x) and g(x), output must be equal, for the same input!!
+
+#eg:
+|x| = sqrt(x^2)
+
 #==================
 #==================
 
