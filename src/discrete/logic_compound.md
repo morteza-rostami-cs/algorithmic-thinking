@@ -255,8 +255,272 @@ not p: x <= 5
 
 # conjunction (AND)
 
+# true and true = true
+# true and false = false
+# false and true = false
+# false and false = false
 
+===
+some examples:
 
+p = it is raining
+q = it is cold
+
+p and q
+$p ∧ q$
+
+            true           true
+if it is raining AND it is cold: true
+
+======================
+
+# disjunction (or)
+
+the disjunction of two statement is true => if, at least one of the statements is true
+
+$\lor$
+
+example:
+p = it is raining
+q = it is cold
+
+p $\lor$ q
+
+// it is raining of it is cold
+
+true true = true
+true false = true
+false true = true
+false false = false
+
+======================
+
+#translating english into logic:
+
+// we use, (connectives) to combine (statements) into, (compound statement)
+
+// so, compound statements, are made of smaller, statements
+
+#for example
+
+it is hot (AND) it is raining
+
+===
+eg:
+english: "jim is tall (but) he is not heavy"
+
+logic:
+p = jim is tall
+q = jim is heavy
+
+// p and not(q)
+$p \land \sim q$
+
+===
+eg:
+english: it is (neither) hot (nor) sunny
+
+logic:
+h = it is hot
+s = it is sunny
+
+// so, not hot and not sunny
+$\sim h\ \land \sim s$
+
+======================
+
+#example
+p = the computer is running
+q = the internet is connected
+
+// the computer is running but the internet is not connected
+
+$p \land \sim q$
+
+// neither computer is running nor internet is connected
+
+$\sim p \land \sim q$
+
+//computer is not running but the internet is connected
+
+$\sim p \land q$
+
+======================
+
+# understanding inequalities using AND and OR
+
+//some math inequalities, are shorthand for compound logical statements
+
+x <= 5
+
+means:
+x < 5 or x = 5
+
+// so,
+// and can show, overlap of two ranges
+// or can show, union of two ranges
+
+//or, in x <= 5 , union or a range x < 5 and x = 5 (constant)
+
+// in logic we can write it like this:
+
+$\boxed{x \leq 5 \iff (x<5)\lor(x=5)}$
+
+so,x <=5 (if and only if) x < 5 or x = 5
+
+// $⇔$ means, if and only if
+
+======================
+
+2 <= x <= 8
+
+this is a and situation
+
+2 <= x AND x <= 8
+
+$(2\leq x)\land(x\leq 8)$
+
+======================
+
+# truth values and truth tables
+
+Negation:
+p	         ∼p
+T	         F
+F	         T
+Conjunction:
+p	q	p ∧ q
+T	T	T
+T	F	F
+F	T	F
+F	F	F
+Disjunction:
+p	q	p ∨ q
+T	T	T
+T	F	T
+F	T	T
+F	F	F
+
+======================
+
+# order of operations, in logic:
+
+1. negation ~
+#these have similar priority, so, () must be used
+2. conjunction: $\land$ and disjunction $\lor$
+
+examples:
+p = true
+q = false
+$\sim p\land q$
+
+!p(false) and (false) = false
+
+eg:
+p = true
+q = false
+$\sim(p\land q)$
+
+!(true and false) => !(false) => (true)
+
+===
+#for and , or => use parenthesis ()
+
+// so, first evaluate inside ()
+$(p \land q) \lor r$
+
+======================
+
+# statement forms and evaluating compound statements
+
+// so, an argument or proposition
+// has a form
+// and it is made of some (connectives, not, and, or) and some smaller statement
+// and variables are just place holder for the statements
+
+(p or q) and !(r)
+
+===
+#statement form
+
+// three statement variables: p, q, r
+// or operator $\lor$
+// and operator $\land$
+// negate operator $\sim$
+
+eg:
+p = The server is running.
+q = The server is responding.
+r = The server is offline.
+
+(The server is running OR the server is responding)
+AND
+(the server is NOT offline).
+
+======================
+
+// exclusive or (XOR)
+
+// normal or $\lor$ ,is inclusive, meaning: false or true = true , so, even if one side is true, the whole thing is TRUE
+
+// what if we want, something like:
+either a true or b true
+
+// so, exactly one of the statement should be true
+
+# so, exclusive or means:
+   p or q, but not both
+
+$p\oplus q$
+
+p XOR q
+
+#so, for exclusive or
+true true = false (both can't be true, at the same time)
+true false = true
+false true = true
+false false = false
+
+#so, either a or b, and not both
+
+// to represent xor, we do not need a new notation:
+// we make it using or, and, negate
+
+# (p or q) and !(p and p)
+
+$\boxed{(p\lor q)\land\sim(p\land q)}$
+
+$$
+\boxed{p\oplus q=(p\lor q)\land\sim(p\land q)}
+$$
+
+======================
+
+# truth table with 2 variables, will have 2*2=4 outcomes/rows
+
+why?
+cause, it is binary, false or true
+
+so, each place, has 2 options
+
+we have 2 variables,
+
+it rains    ground is wet
+t              t
+f              t
+t              f
+f              f
+
+// 4 possible outcomes!
+
+so, 2^n => n = number of variables
+
+======================
+======================
+======================
+======================
+======================
+======================
 ======================
 ======================
 ======================
