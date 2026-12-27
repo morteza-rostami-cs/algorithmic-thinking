@@ -517,11 +517,224 @@ so, 2^n => n = number of variables
 
 ======================
 ======================
+
+// is it the same thing to say:
+dogs bark and cats meow
+vs
+cats meow and dogs bark
+
+To check this using logic, let
+
+$$
+p=\text{“Dogs bark”}, \qquad q=\text{“Cats meow.”}
+$$
+
+Then the two sentences have these forms:
+
+$$
+p\land q
+\qquad\text{and}\qquad
+q\land p.
+$$
+
+| $(p)$    | $(q)$    | $(p\land q)$       | $(q\land p)$ |
+| ----- | ----- | ------------ | ------------ |
+|  (T ) |  (T ) |  (T )        |  (T )        |
+|  (T ) |  (F ) |  (F )        |  (F )        |
+|  (F ) |  (T ) |  (F )        |  (F )        |
+|  (F ) |  (F ) |  (F )        |  (F )        |
+
+// then we can say $p \land q\ and\ q \land\ p $ are (logically equivalent)
+
+$p∧q≡q∧p$
+​
+The symbol $≡$ means “is logically equivalent to.”
+
+Two statement forms are logically equivalent when they have the same truth value for every possible combination of truth values of their variables.
+
+==
+example of logically equivalents:
+
+$\boxed{\sim(\sim p)\equiv p}$
+
+if, p=true
+then, not(p) = false
+
+then, not(not(p)), not(false) = true
+
+so, not(not(p)) $\equiv$ p
+
+#this is (double negative law), negate a statement twice, we are back at original
+
+eg:
+the door is open.
+$\equiv$
+it is not the case, that the door is not open.
+
 ======================
+
+#example of not logically equivalent
+$$
+\sim(p\land q)
+\qquad\text{and}\qquad
+\sim p\land\sim q.
+$$
+
+#for proving their not equivalents:
+
+//method 1: do their truth table
+
+// method: give a concrete example
+
+// even if we find, one example, that their not producing the same truth value (true, false), then their not equivalent
+
 ======================
+
+# de morgan's law:
+
+example:
+
+p = john is tall
+q = jim is redheaded
+
+p $\land$ q
+
+so, jon is tall AND jim is redheaded
+
+# if: true and true = true
+else: false
+
+// now, negate the entire statement:
+
+# read as: it is not the case that (john is tall AND jim is redheaded)
+$\sim (p \land q)$
+
+!(true and true) = false
+!(false and true) = true
+
+===
+
+# first de morgan law: negate AND
+
+if, we say:
+john is tall and jim is redheaded
+
+// in order for this to be false, at least one of them must be false
+
+p       q
+----------
+false true
+or
+true false
+
+then, negating the whole thing, makes the thing true
+~(false true) = true
+
+or, we could say
+!(p) or !(q) = true
+
+meaning, if one of them is not true
+
+so, you see then, these are equal
+
+# first law
+$$
+\boxed{\sim(p\land q)=\sim p\lor\sim q}
+$$
+// so, !(p and q) = !p or !q
+
+#these are logically equivalent
+
 ======================
+
+// second de morgan law: negating or
+
+# this is a reverse situation
+
+the bus was late or tom's watch was slow
+
+define as:
+
+p = the bus was late
+q = tom's watch was slow
+
+so,
+$p \lor q$
+
+#there is only on situation, that original statement is false:
+
+#both statements are false:
+false or false = false
+
+#now, negate the whole thing
+
+bus was not late and tom's watch was not slow
+
+#so, both are not true, then we negate that, so, we get: not late and not slow
+~(p or q) , ~(false or false) = true
+
+!(late=false) and !(slow=false) => true and true = true
+#we could also say: ~p and ~q
+
+$\boxed{\sim(p\lor q)=\sim p\land\sim q}$
+
+# the only case that we can, negate the whole statement
+# to say: he was not late and watch was not slow
+
+p = F
+q = F
+
+p or q = F
+
+#to negate the whole statement:
+~(p or q) = !(false or false) = true
+
+or
+
+~p and ~q = !(false) and !(false) = true
+
+===
+#therefore:
+these are logically equivalent, statements
+
+$\boxed{\sim(p\lor q)\equiv\sim p\land\sim q}$
+
 ======================
+
+This is what you should write in your notes.
+De Morgan's Laws
+First law — Negating AND
+
+$\boxed{\sim(p\land q)\equiv\sim p\lor\sim q}$
+
+NOT (p AND q) = NOT p OR NOT q
+
+Second law — Negating OR
+
+$\boxed{\sim(p\lor q)\equiv\sim p\land\sim q}$
+
+NOT (p OR q) = NOT p AND NOT q
+
 ======================
+
+# negating inequalities:
+
+// when we negate an in-equality , it flips the sign
+
+#if i say, "x is less than 2"
+
+x < 2
+
+# then, negate it and you get: "x is not less than 2"
+
+x >= 2
+
+//so, -inf ------ +2 -- 3 -- 4 -- +inf
+
+if, not(x < 2) , then you are left with the rest,
+
+x = 2 and x > 2
+
 ======================
 ======================
 ======================
