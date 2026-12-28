@@ -599,7 +599,7 @@ q = jim is redheaded
 
 p $\land$ q
 
-so, jon is tall AND jim is redheaded
+so, john is tall AND jim is redheaded
 
 # if: true and true = true
 else: false
