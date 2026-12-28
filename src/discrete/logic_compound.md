@@ -736,6 +736,83 @@ if, not(x < 2) , then you are left with the rest,
 x = 2 and x > 2
 
 ======================
+
+# negate a compound inequality
+
+// compound in-eq , is basically an AND situation
+
+eg:
+-1 < x <= 4
+
+this is the same as:
+-1 < x and (x = 4 or x < 4)
+
+#step one: negate the and
+
+===========
+//for and , to be negated, we need:
+
+# at least of of the statements should be false
+!(false and true) = !(false) = true
+
+// the idea is that,
+eg:
+it is raining and ground is wet
+negate that, and we want this:
+it is not raining and ground is not wet = true
+
+basically, negate it and get true!!
+==========
+
+let's continue with this:
+-1 < x <= 4
+or
+-1 < x and x <= 4
+
+#morgan first law: ¬(P ∧ Q) ≡ ¬P ∨ ¬Q
+
+// so, we can negate both inequalities and then change and to or
+
+x <= -1 OR  x > 4
+
+basically: for inequalities, we flip the sign
+
+-1 < x ::becomes:: x <= -1
+
+x <= 4 ::becomes:: x > 4
+
+===
+so, x = -1 , makes the original false
+-1 < -1 = false
+
+so, negating and here, !(false) or !(whatever), gives true
+
+#again, the goal is to negate, and get true
+
+this way we negate the whole argument:
+so,
+it is raining and ground is wet = true
+
+becomes:
+
+it is not raining and ground is not wet = true
+
+======================
+
+#this negation of inequalities, helps us to find the other part of a range!
+
+for eg:
+#we have some files, within this range of dates
+$date 1≤file date≤date 2$
+
+now, if we want files that are in any other date than this:, we can just simply negate this and, with morgan law
+
+file_date < date1 or file_date > date2
+
+======================
+======================
+======================
+======================
 ======================
 ======================
 
