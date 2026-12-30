@@ -324,4 +324,458 @@ One thing to watch: the word "some" in mathematics means at least one, not neces
 ================
 ================
 
+# universal conditional statements:
+
+#general form
+$∀x ∈ D, P(x) → Q(x)$
+
+#read as:
+for every x in domain D, if P(x) id true, then Q(x) is true
+
+#so, the rule, a (conditional), will be applied to all elements of D,
+# and if applies to all elements of D, then: universal conditional statement is true
+
+================
+
+eg:
+"If a real number is greater than 2, then its square is greater than 4."
+
+parts:
+domain = real numbers, R
+
+find, p(x) and p(q)
+
+p(x): x > 2
+q(x): x^2 > 4
+
+then, p(x)->p(q)
+
+#formal notation
+$∀x ∈ R, (x > 2) → (x² > 4)$
+
+so, ofr every real number x, if, x > 2, then: x^2 > 4
+
+and, q must be true , for p to be true
+
+#its truth table
+
+x	x > 2	   x² > 4	Conditional
+3	True	   True	   True
+5	True	   True	   True
+2	False	   False	   True
+1	False	   False	   True
+-3	False	   True	   True
+
+# there is not, true, false => which would make the (conditional) promise = false!!
+
+and as you see, for x=-3, we get, false, true and conditional is (vacuously true)
+cause: hypothesis x > 2 is false.
+
+A conditional P → Q is false only when P is true and Q is false.
+
+================
+
+Therefore, to disprove a universal conditional statement, we need to find an x for which:
+1. P(x) is true.
+2. Q(x) is false.
+That x is a counterexample.
+
+================
+
+================
+
+Example 3.1.9 — Translating statements
+Let's translate some ordinary English statements into formal notation.
+
+Statement A:
+
+"If a real number is an integer, then it is rational."
+
+Let:
+- P(x): x is an integer.
+- Q(x): x is rational.
+Formal form:
+
+∀x ∈ R, P(x) → Q(x)
+
+Statement B:
+
+"All bytes have 8 bits."
+
+Let:
+- P(x): x is a byte.
+- Q(x): x has 8 bits.
+Formal form:
+
+∀x, P(x) → Q(x)
+
+Statement C:
+
+"No fire trucks are green."
+
+Let:
+- P(x): x is a fire truck.
+- Q(x): x is green.
+Formal form:
+
+∀x, P(x) → ∼Q(x)
+
+The important point is that "no fire trucks are green" means every object that is a fire truck is not green.
+
+It does not mean that no green objects exist.
+
+================
+
+# equivalent forms of universal statements
+
+These two forms are equivalent:
+
+$∀x ∈ U, P(x) → Q(x)$
+
+and
+
+$∀x ∈ D, Q(x)$
+
+## restrict the (domain) or use a (conditional) with a more general domain
+
+The big idea
+When you want to say "every so-and-so has property Q," there are two styles:
+
+Broad domain + a condition: "Take every object in the universe. If it's a so-and-so, then it has Q."
+
+Narrow domain: "Take only the so-and-sos. Each one has Q."
+
+===
+These say the same thing. The first makes you check all objects but adds an "if" to filter; the second filters up front by shrinking the domain. The lesson: you can either restrict the domain, or use a conditional — same logic.
+
+===
+
+example:
+
+"all squares are rectangles"
+
+form 1 -- broad domain, with a condition
+
+$∀x∈U, Square(x)→Rectangle(x)$
+
+#here, domain, U = is every object in the universe
+# and, it has to be a square->rectangle , both at the same time! (we filter it with a conditional)
+
+Read: "For every object x in the universe U, if x is a square, then x is a rectangle."
+
+===
+form 2 -- narrow domain, and use no condition
+
+$∀x\ ∈\ D, Rectangle(x)$
+
+# domain is = D = {squares}
+#so, domain is a subset of U(all objects), that pass Square(x) already
+
+# then, we use one statement Rectangle(x), that has to be true for all elements of {squares}
+
+## so, these 2 forms are, really the same things!
+
+================
+
+================
+
+# equivalent forms of existential statements
+
+These two forms are equivalent:
+
+∃x such that P(x) ∧ Q(x)
+
+and
+
+∃x ∈ D such that Q(x)
+
+===
+the same idea here:
+
+#we either say: (general set + and)
+$\exists x \in U\ | P(x) \land Q(x)$
+
+#there is some element in U(all objects in world or just the bigger set) such that, passes both: p(x) and q(x)
+
+or:
+
+#we can use a more restricted set, that already passes, P(x) = true
+
+$\exists x \in D\ |\ Q(x)$
+
+#there is at least one element in D, that passes Q(x) = true
+
+===
+example:
+
+Example 3.1.11 — An even prime number
+Consider:
+
+"There is an integer that is both prime and even."
+
+Define:
+- Prime(n): n is prime.
+- Even(n): n is even.
+The first formal version is:
+
+∃n ∈ Z, Prime(n) ∧ Even(n)
+
+This says there is an integer that satisfies both conditions.
+
+We can also express it as:
+
+∃ prime n, Even(n)
+
+Read this as:
+
+"There exists a prime number that is even."
+
+Or:
+
+∃ even n, Prime(n)
+
+Read this as:
+
+"There exists an even number that is prime."
+
+All three statements mean the same thing.
+
+And we know the statement is true because 2 is both prime and even.
+
+Notice the difference between universal and existential statements:
+- Universal: Every object satisfying P must satisfy Q.
+- Existential: At least one object satisfying P must also satisfy Q.
+
+================
+
+================
+
+# implicit quantification
+
+sometimes mathematical statements don't explicitly include quantifiers.
+
+sometimes, we have to understand the quantifier, (for every, there exists and so on..) from the context
+so, it is not explicit in english
+
+example:
+
+"if a number is an integer, then it is rational"
+
+# it does not say "for every number" explicit
+# but we talking about, set of all rational numbers
+
+let R be = set of all rational numbers
+
+$\forall x \in R, Integer(x) \to Rational(x)$
+
+===
+#this example, says, there are two even integers, that if we add them we get 24 (existential)
+
+"24 can be written as a sum of two even integers."
+
+This statement doesn't explicitly say "there exists."
+
+But it means:
+
+∃a ∈ Z, ∃b ∈ Z, Even(a) ∧ Even(b) ∧ a + b = 24
+
+It is existentially quantified.
+
+For example, 24 = 10 + 14.
+
+================
+
+================
+
+Why does implicit quantification matter?
+Consider:
+
+x > 2 → x² > 4
+
+What exactly does this statement mean?
+
+By itself, it contains a variable x but doesn't tell us whether the statement is about every x or some particular x.
+
+In a mathematical context, we might understand it as:
+
+∀x ∈ R, (x > 2) → (x² > 4)
+
+The quantifier is understood rather than explicitly written.
+
+This matters because the quantifier changes what we're claiming.
+
+Compare:
+- "Every real number has a positive square."
+- "There is a real number with a positive square."
+The first makes a claim about all real numbers. The second only requires one example.
+
+================
+
+$⇒ and ⇔$
+
+$P(x) ⇒ Q(x)$
+
+# for every x, if P(x)=true, then, Q(x)=true
+
+// so, every object x in our set, just satisfy, P and Q
+
+and, there is this one
+$P(x) ⇔ Q(x)$
+
+means:
+for every x, P(x) and Q(x) must have the same truth value,
+
+#meaning: both P and Q => produce the same, output set
+
+================
+================
+
+Example 3.1.12 — Comparing truth sets
+The textbook defines three predicates over the positive integers, Z⁺:
+- Q(n): n is a factor of 8.
+- R(n): n is a factor of 4.
+- S(n): n is less than 5 and n is not 3.
+Let's find their truth sets.
+
+Predicate Q(n): factors of 8
+
+The positive factors of 8 are:
+
+Q = {1, 2, 4, 8}
+
+Predicate R(n): factors of 4
+
+The positive factors of 4 are:
+
+R = {1, 2, 4}
+
+Predicate S(n): less than 5 and not 3
+
+The positive integers less than 5 are 1, 2, 3, 4.
+
+Removing 3 gives:
+
+S = {1, 2, 4}
+
+Now compare the sets:
+Q(n)
+
+1, 2, 4, 8
+
+Factors of 8
+
+R(n) and S(n)
+
+1, 2, 4
+
+Both have exactly the same elements.
+
+We can now make three conclusions.
+
+First:
+
+R ⇒ Q
+
+Every element in R is also in Q.
+
+Because every factor of 4 is also a factor of 8.
+
+Second:
+
+R ⇔ S
+
+R and S have exactly the same elements.
+
+Both truth sets are {1, 2, 4}.
+
+Third:
+
+S ⇒ Q
+
+Every element in S is also in Q.
+
+Again, {1, 2, 4} is contained in {1, 2, 4, 8}.
+
+The key idea is:
+- P ⇒ Q means the truth set of P is contained in the truth set of Q.
+- P ⇔ Q means the truth sets are identical.
+You can think of ⇒ as a subset relationship between truth sets, and ⇔ as equality between truth sets.
+
+================
+
+$R ⇔ S$
+
+so, this simply means, when we put x, into our predicate, R or S =>then produce the same (output set)
+
+# and this
+$P ⇒ Q$
+
+means, that (truth set) of P is a subset of (truth set) of Q
+#and, by truth set :: we mean the objects that pass the rule of predicates, P and Q
+
+================
+
+================
+
+5. More examples of implicit quantification
+The textbook gives two more examples to show why context matters.
+Example A — An algebraic identity
+Consider:
+
+(x + 1)² = x² + 2x + 1
+
+The textbook treats this as a universally quantified statement.
+
+It means:
+
+"For every real number x, the left side equals the right side."
+
+We could write:
+
+∀x ∈ R, (x + 1)² = x² + 2x + 1
+
+This is an identity: it holds for every real value of x.
+Example B — Solving an equation
+Now consider:
+
+"Solve 3x − 4 = 5."
+
+This is not asking us to prove that the equation is true for every x.
+
+It's asking us to find an x that makes the equation true.
+
+In other words, we're looking for an existential solution:
+
+∃x ∈ R such that 3x − 4 = 5
+
+Solving:
+
+3x − 4 = 5
+
+3x = 9
+
+x = 3
+
+We found one value that satisfies the equation.
+
+Important distinction:
+- An identity is true for every value in its domain.
+- An equation-solving problem asks us to find values that make the equation true.
+This is why identifying the quantifier is so important. It tells us what we're trying to establish.
+
+================
+
+$∀x, Blue(x) → Triangle(x)$
+
+#this means: for every object x in our set, x is blue =true -> x is a triangle = true
+
+so, every blue object, is also a triangle
+
+================
+================
+================
+================
+================
+================
+
 -->
