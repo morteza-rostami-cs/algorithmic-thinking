@@ -418,6 +418,225 @@ L − ε < aₙ < L + ε	"aₙ is within ε of L" — the win condition.
 Plain English: "No matter how small a distance ε you demand, I can find a cutoff N such that every term after N is within ε of L."
 
 ===========================
+
+===========================
+
+# negation of statements, with multiple quantifier
+
+1. Change every ∀ into ∃.
+2. Change every ∃ into ∀.
+3. Negate the final property.
+
+#so, to negate a (universal) statement, we use (existential)
+
+∼(∀x, P(x)) ≡ ∃x such that ∼P(x)
+
+# and, to negate an (existential), we use (universal)
+
+∼(∃x such that P(x)) ≡ ∀x, ∼P(x)
+
+===========================
+
+Case A: Negating ∀x ∃y
+Start with:
+
+∀x ∈ D, ∃y ∈ E such that P(x, y)
+
+Read it:
+
+"For every x, there exists a y such that P(x, y)."
+
+We want to negate the entire statement:
+
+∼(∀x ∈ D, ∃y ∈ E such that P(x, y))
+
+Step 1: Negate the first quantifier.
+
+The universal quantifier becomes existential:
+
+∃x ∈ D such that ∼(∃y ∈ E such that P(x, y))
+
+Step 2: Negate the second quantifier.
+
+The existential quantifier becomes universal:
+
+∃x ∈ D such that ∀y ∈ E, ∼P(x, y)
+
+So our final result is:
+Original
+
+∀x ∈ D, ∃y ∈ E such that P(x, y)
+
+Negation
+
+∃x ∈ D such that ∀y ∈ E, ∼P(x, y)
+
+In ordinary language:
+
+Original: For every x, we can find a y that works.
+
+Negation: There is at least one x for which no y works.
+
+Notice how the meaning changes.
+
+===========================
+
+Case B: Negating ∃x ∀y
+Now start with:
+
+∃x ∈ D such that ∀y ∈ E, P(x, y)
+
+Read it:
+
+"There is an x that works for every y."
+
+Negate it:
+
+∼(∃x ∈ D such that ∀y ∈ E, P(x, y))
+
+Step 1: Negate the first quantifier.
+
+∃ becomes ∀:
+
+∀x ∈ D, ∼(∀y ∈ E, P(x, y))
+
+Step 2: Negate the second quantifier.
+
+∀ becomes ∃:
+
+∀x ∈ D, ∃y ∈ E such that ∼P(x, y)
+
+Our final result:
+Original
+
+∃x ∈ D such that ∀y ∈ E, P(x, y)
+
+Negation
+
+∀x ∈ D, ∃y ∈ E such that ∼P(x, y)
+
+In ordinary language:
+
+Original: There is one x that works for every y.
+
+Negation: For every x, there is at least one y for which x does not work.
+
+Summary — Negation rules
+
+Write this table down:
+
+Original	            Negation
+------------------------------------
+∀x ∃y P(x,y)	      ∃x ∀y ∼P(x,y)
+∃x ∀y P(x,y)	      ∀x ∃y ∼P(x,y)
+
+The key is that you change the quantifiers and negate the property.
+
+===========================
+===========================
+
+#order of quantifiers
+
+// when a statement contains both $\forall$ and $\exists$ , changing the order, changes the meaning
+
+examples:
+
+statement A:
+
+$\forall$ people x, $\exists a$ person y, such that x loves y
+
+# for every person x in {people}, there exist at least one person y in {people}, such that, x loves y
+
+# so, we are saying "every person, loves someone"
+
+so, we can map elements x to elements y
+
+ali loves sara
+sara loves joe
+joe loves angelina
+
+basically: if we have same set or two sets A and B
+
+we match (every single) element x from A to (some) element y from B,
+
+===
+statement B:
+
+$\exists a$ person y, such that, $\forall$ people x, x loves y
+
+it says: "there is one person, everybody loves"
+
+map, one single element x from A, to (every) element y from B
+
+===========================
+
+Compare the two statements
+∀x ∃y
+Everyone loves someone.
+
+The person being loved can change.
+
+∃y ∀x
+Someone is loved by everyone.
+
+We need one particular person who works for everyone.
+
+===========================
+
+#there is an exception: that (order) does not matter
+
+// if 2 consecutive quantifiers are of the (same type), changing the order does not change the meaning.
+
+$\forall$ real numbers x, $\forall$ real numbers y, x + y = y + x
+
+this is the same thing as:
+
+$\forall$ real numbers y, $\forall$ real numbers x, x + y = y + x
+
+both sets are real numbers and same quantifier $\forall$
+
+# short hand of the same statement:
+
+∀ real numbers x and y, x + y = y + x.
+
+#===
+
+same idea works, if both statements are (existential)
+
+∃x ∃y such that P(x, y)
+
+and
+
+∃y ∃x such that P(x, y)
+
+Both say that there is a pair of values that satisfies P.
+
+===========================
+
+So remember:
+
+- ∀ followed by ∀: order doesn't matter.
+- ∃ followed by ∃: order doesn't matter.
+- ∀ followed by ∃: order generally matters.
+- ∃ followed by ∀: order generally matters.
+
+===========================
+
+# important point:
+
+when it comes to, universal->existential statements
+
+we can have duplicate pairs
+
+squares = {blue, red, white}, circles = {black, blue, gray}
+
+# and then we need to find, circles with different colors, for every square
+
+square_blue -> circle_black
+square_red -> circle_black
+
+## so, it does not have to be one to one
+
 ===========================
 ===========================
 ===========================
