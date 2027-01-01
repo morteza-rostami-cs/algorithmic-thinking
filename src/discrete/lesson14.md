@@ -386,16 +386,330 @@ The difference is that now our arguments contain quantified statements.
 
 #====================
 #====================
+
+# using diagrams to test, argument validity
+
+- A universal statement can be represented using sets.
+- If every member of set A belongs to set B, draw A entirely inside B.
+- An argument is valid if every diagram satisfying its premises also satisfies its conclusion.
+
+#===
+example:
+
+"all integers are rational numbers"
+
+- set A: integers
+- set B: rational numbers
+
+#so, all elements of integers, are inside rational numbers
+
+
+∀x, if x is an integer, then x is rational.
+
+so, let D be = all integers
+
+Notice that the following two statements mean the same thing:
+- ∀x ∈ D, Q(x)
+- ∀x, if x belongs to D, then Q(x).
+
+The first says that every member of D has property Q. The second expresses the same idea as a conditional statement.
+
 #====================
+
+# show argument validity, using a diagram
+
+all human beings are mortal
+zeus is not mortal
+therefore: zeus is not a human being
+
+is this valid or not?
+
+step1:
+represent the first premise
+
+premise1: all human beings are mortal
+
+set {humans} and set {mortals}
+
+#and humans is fully inside mortals
+
+┌─────────────────────────────┐
+│           Mortals           │
+│                             │
+│     ┌─────────────────┐     │
+│     │     Humans      │     │  zeus, is here!! some where outside
+│     └─────────────────┘     │
+│                             │
+└─────────────────────────────┘
+
+step2: represent the second premise
+
+premise2: zeus is not mortal
+
+# means: zeus, must be outside of the set mortals.
+
+Because the human beings set is inside the mortals set, and Zeus is outside the mortals set, Zeus must also be outside the human beings set.
+
+Therefore:
+- Premise 1 is true.
+- Premise 2 is true.
+- The conclusion must be true.
+
+===
+
+- All P are Q.
+- a is not Q.
+- Therefore, a is not P.
+The Zeus example is simply an application of universal modus tollens.
+
 #====================
+
+# example of invalid argument, (using diagram)
+
+premise1: all human beings are mortal
+premise2: felix is mortal
+conclusion: therefore, felix is a human being
+
+┌─────────────────────────────┐
+│           Mortals           │
+│                      f      │
+│     ┌─────────────────┐     │
+│     │     Humans    f │     │
+│     └─────────────────┘     │
+│                             │
+└─────────────────────────────┘
+
+#so, as you see, felix,  is mortal!!
+
+# so, felix, can be:
+   case1: inside mortals_outside_humans
+   case2: or inside mortals_inside_humans
+
+both cases, satisfy the premise2: felix is mortal
+
+#but, case1: makes the conclusion (false), cause: felix can be a mortal dog
+
+// although, both premises are true, conclusion = false (does not follow)
+
+// therefore: the argument is (invalid)
+
 #====================
+
+# counterexample
+
+The important lesson
+
+To prove an argument invalid, you only need to find one possible situation where:
+- All premises are true.
+- The conclusion is false.
+
 #====================
+
 #====================
+
+# example of (converse error)
+
+first of all converse, is, when we swap statements, in a conditional
+
+p->q
+
+#converse
+q->p
+
+// converse error has this form:
+
+1. ∀x, P(x) → Q(x)
+2. Q(a)
+3. Therefore, P(a). ❌
+
+# to say, some particular x, called a => is true for Q, so, it needs to be true for P, also!!
+
+# this is like saying:
+
+square->rectangle
+
+rectangle->square
+
+#every square is a rectangle,
+# not every rectangle is a square
+
+===
+In plain English:
+1. If something has property P, it has property Q.
+2. This particular thing has property Q.
+3. Therefore, it has property P.
+
+===
+example
+
+all human beings are mortal (p->q)
+felix is mortal (q=true)
+therefore, felix is human (p=true)
+
+## conclusion, does not follow
+
+we are actually, assuming the converse: q->p, we, want to go from q to p, which is an error!
+
 #====================
+
+#inverse error:
+
+//inverse:
+
+## The basic conditional
+
+Morteza, let:
+
+- $p$: “Something is human.”
+- q: “It is mortal.”
+
+The original statement is **$(p \to q)$**: “If it is human, then it is mortal.”
+
+## The inverse
+
+To form the **inverse**, put “not” on both parts:
+
+$$
+\neg p \to \neg q
+$$
+
+That says: “If it is **not human**, then it is **not mortal**.” This does not follow from $(p\to q)$. A dog, for example, is not human but is mortal.
+
+A useful distinction: **inverse** means $(\neg p\to\neg q)$; **converse** means $(q\to p)$.
+
+===
+now, the inverse error
+
+The inverse error has this form:
+
+1. ∀x, P(x) → Q(x)
+2. ∼P(a)
+3. Therefore, ∼Q(a). ❌
+
+In plain English:
+1. If something has property P, it has property Q.
+2. This particular thing does not have property P.
+3. Therefore, it does not have property Q.
+
+This is also invalid.
+
+Why?
+Consider:
+If something is a human being, then it is mortal.
+
+Now imagine something that is not human.
+
+Can we conclude that it is not mortal?
+
+No. It could be a dog, a cat, or another mortal animal.
+
+Not being human does not mean not being mortal.
+
+The inverse error assumes that the inverse of a conditional is logically equivalent to the original conditional.
+
+But it isn't.
+
+Recall the relationships:
+
+Statement	            Form
+-------------------------------
+Conditional	            P → Q
+Converse	               Q → P
+Inverse	               ∼P → ∼Q
+Contrapositive	         ∼Q → ∼P
+
+The conditional and its contrapositive are logically equivalent. The converse and inverse are also equivalent to each other, but neither is generally equivalent to the original conditional.
+
 #====================
+
+6. Creating additional argument forms: Universal transitivity
+In Section 2.3, we studied an argument form called transitivity.
+
+Write this down:
+
+Ordinary transitivity:
+1. p → q
+2. q → r
+3. Therefore, p → r
+The idea is simple:
+- If P implies Q,
+- and Q implies R,
+- then P implies R.
+We can extend this idea to universally quantified statements.
+Universal transitivity
+Write this down:
+1. ∀x, P(x) → Q(x)
+2. ∀x, Q(x) → R(x)
+3. Therefore, ∀x, P(x) → R(x)
+In plain English:
+1. Everything with property P also has property Q.
+2. Everything with property Q also has property R.
+3. Therefore, everything with property P also has property R.
+Why does this work?
+Imagine taking an arbitrary object, x.
+
+From the first premise:
+
+If x has P, then x has Q.
+
+From the second premise:
+
+If x has Q, then x has R.
+
+Therefore, if x has P, it must have R.
+
+Since x was arbitrary, this applies to every object.
+
+That's universal transitivity.
+
 #====================
+
 #====================
+
+# abduction:
+reasoning from (observations) to possible explanations
+
+Abduction is a type of reasoning where we observe something and use it to suggest a possible explanation.
+
+It is not deductively valid, but it can be useful for generating hypotheses.
+
+===
+Medical diagnosis example
+Suppose a doctor knows:
+If a person has pneumonia, then they have fever and chills, cough deeply, and feel exceptionally tired and miserable.
+
+We can represent this as:
+
+Pneumonia → Symptoms
+
+Now suppose John has all those symptoms.
+
+The doctor might reason:
+- Pneumonia can cause these symptoms.
+- John has these symptoms.
+- Therefore, pneumonia might explain John's condition.
+But notice the logical structure:
+1. If P, then Q.
+2. Q.
+3. Therefore, perhaps P.
+This is the converse error if treated as a deductive argument.
+
+John might have another illness that causes the same symptoms.
+
+So the doctor cannot conclude with certainty that John has pneumonia.
+
+Instead, the doctor treats pneumonia as a possibility and performs further tests to gather more evidence.
+
 #====================
+
+Where is abduction used?
+The textbook mentions two applications:
+- Medical diagnosis.
+- Computer programs called expert systems, which attempt to reproduce the reasoning of experts in a particular field.
+Abduction is useful for generating possible explanations for observations.
+
+It is not the same as deduction: deduction guarantees its conclusion when its premises are true, while abduction proposes an explanation that may need further investigation.
+
 #====================
 #====================
 
